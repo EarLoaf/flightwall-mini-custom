@@ -10,7 +10,7 @@ Custom Arduino dashboards (**Live Stock Chart**, **NFL Scoreboard**, and **Auton
 
 | Live Stock Chart | NFL Scoreboard | Autonomous AI Snake |
 | :---: | :---: | :---: |
-| ![Live Stock Chart](./images/stock_ticker.jpeg) | ![NFL Scoreboard](./images/nfl-tracker.jpeg) | ![Autonomous AI Snake](./images/snake.jpeg) |
+| ![Live Stock Chart](./images/stock_ticker.jpeg) | ![NFL Scoreboard](./images/nfl_tracker.jpeg) | ![Autonomous AI Snake](./images/snake.jpeg) |
 
 ---
 
