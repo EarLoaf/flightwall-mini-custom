@@ -1,6 +1,6 @@
 # flightwall-mini-custom
 
-Custom Arduino dashboards (**Live Stock Chart**, **NFL Scoreboard**, and **Display Calibration Test**) plus a complete no-solder USB-C flashing guide for the retail **FlightWall Mini** (`ESP32-S3` + `128×64` HUB75 RGB LED matrix).
+Custom Arduino dashboards (**Live Stock Chart**, **NFL Scoreboard**, and **Autonomous AI Snake**) plus a complete no-solder USB-C flashing guide for the retail **FlightWall Mini** (`ESP32-S3` + `128×64` HUB75 RGB LED matrix).
 
 > **Disclaimer:** This is an independent community project and is not affiliated with TheFlightWall. Flashing custom firmware may void your warranty—always back up your factory firmware first so you can restore it anytime.
 
@@ -10,7 +10,7 @@ Custom Arduino dashboards (**Live Stock Chart**, **NFL Scoreboard**, and **Displ
 
 | Folder | Description | Data Source |
 | :--- | :--- | :--- |
-| [`display-test/`](./display-test/display-test.ino) | Zero-Wi-Fi RGB color bars & border test to verify pinout and timing calibration. | None (Offline) |
+| [`snake/`](./snake/snake.ino) | Autonomous BFS-pathfinding Snake bot playing on a `63×31` (`2×2` px cell) double-buffered grid with a color-gradient body and auto-reset. | None (Offline) |
 | [`stock-ticker/`](./stock-ticker/stock-ticker.ino) | Full-width shaded intraday stock chart (`128×44` px) with live price, `$` and `%` change, and automatic retry on boot. | [Finnhub](https://finnhub.io) + Yahoo Finance |
 | [`nfl-scoreboard/`](./nfl-scoreboard/nfl-scoreboard.ino) | Live NFL scorebug with team-colored badges, away/home scores, quarter, clock, possession football icon, timeouts, and down & distance. | ESPN Public Scoreboard API |
 
@@ -76,6 +76,6 @@ esptool --port COM4 --baud 921600 write_flash 0x0 flightwall_backup.bin
    * `ArduinoJson` (by Benoit Blanchon, **v7+**)
 
 ### 4. Customize & Upload
-1. Open any `.ino` file from this repo in Arduino IDE.
-2. Enter your **Wi-Fi SSID/password** (and free [Finnhub API key](https://finnhub.io) for `stock-ticker.ino`, or your favorite NFL team abbreviations for `nfl-scoreboard.ino`).
+1. Open any `.ino` file from this repo in Arduino IDE (`snake/snake.ino` works immediately offline with no API keys required).
+2. For `stock-ticker/stock-ticker.ino` and `nfl-scoreboard/nfl-scoreboard.ino`, enter your **Wi-Fi SSID/password** (and free [Finnhub API key](https://finnhub.io) for stocks, or your favorite NFL team abbreviations for the scoreboard).
 3. Click **Upload**. Once flashed, unplug the data cable and power your FlightWall Mini from any standard **5V / 2A** wall adapter.
