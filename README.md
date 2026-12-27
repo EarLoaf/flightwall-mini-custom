@@ -1,6 +1,6 @@
 # flightwall-mini-custom
 
-Custom Arduino dashboards (**Live Stock Chart**, **NFL Scoreboard**, and **Autonomous AI Snake**) plus a complete no-solder USB-C flashing guide for the retail **FlightWall Mini** (`ESP32-S3` + `128×64` HUB75 RGB LED matrix).
+Custom Arduino dashboards (**Live Stock Chart**, **NFL Scoreboard**, and **Autonomous AI Snake**) plus a complete no-solder USB-C flashing guide for the retail **FlightWall Mini** (`ESP32-S3` + `128×64` HUB75 RGB LED matrix). This is reversible. 
 
 > **Disclaimer:** This is an independent community project and is not affiliated with TheFlightWall. Flashing custom firmware may void your warranty—always back up your factory firmware first so you can restore it anytime.
 
