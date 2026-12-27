@@ -56,7 +56,7 @@ pip install esptool
 esptool --port COM4 flash_id
 esptool --port COM4 --baud 921600 read_flash 0x0 0x800000 flightwall_backup.bin
 ```
-*(Replace `COM4` with your port, and use `0x1000000` if `flash_id` reports a `16MB` chip. **Never share `flightwall_backup.bin` publicly**—it contains your saved Wi-Fi credentials and device keys.)*
+*(Replace `COM4` with your port, use `0x1000000` if `flash_id` reports a `16MB` chip, and put `python -m` in front if it does not work.  **Never share `flightwall_backup.bin` publicly**—it contains your saved Wi-Fi credentials and device keys.)*
 
 #### Restoring Stock Firmware Anytime
 Close Arduino IDE so the serial port is free, then run:
