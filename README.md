@@ -94,5 +94,5 @@ esptool --port COM4 --baud 921600 write_flash 0x0 flightwall_backup.bin
 
 * **[pbarcio/flightwall-mini](https://github.com/pbarcio/flightwall-mini)** — For documenting the retail FlightWall Mini's internal Huidu HD-WF2 (`ESP32-S3`) controller and `128×64` panel layout.
 * **[mattackerman808/flightwall](https://github.com/mattackerman808/flightwall)** — For demonstrating that retail FlightWall Mini firmware can be safely backed up, replaced with custom firmware, and restored anytime.
-* **[mrcodetastic/ESP32-HUB75-MatrixPanel-DMA](https://github.com)** & **[HD-WF1-WF2-LED-MatrixPanel-DMA](https://github.com)** — For the ESP32-S3 HUB75 DMA driver library and HD-WF2 GPIO pin mapping.
+* **[mrcodetastic/ESP32-HUB75-MatrixPanel-DMA](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA)** & **[HD-WF1-WF2-LED-MatrixPanel-DMA](https://github.com/mrcodetastic/HD-WF1-WF2-LED-MatrixPanel-DMA)** — For the ESP32-S3 HUB75 DMA driver library and HD-WF2 GPIO pin mapping.
 
