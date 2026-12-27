@@ -45,7 +45,7 @@ mxconfig.latch_blanking = 2;
 
 ### 1. Verify Your USB-C Data Port
 1. Open **Device Manager** (Windows) under **Ports (COM & LPT)**, or run `ls /dev/cu.*` in Terminal (Mac).
-2. Connect a **verified USB data cable** (not a power-only charging cord) between your computer and the FlightWall Mini. *(Test both USB-C ports if your unit has two, as usually only one carries USB data.)*
+2. Connect a **verified USB data cable** (not a power-only charging cord) between your computer and the FlightWall Mini. *(Test the back USB-C port if your unit has two, as usually that one carries USB data.)*
 3. Confirm **`USB Serial Device (COMx)`** appears.
 
 ### 2. Back Up Your Factory Firmware (Do Not Skip!)
