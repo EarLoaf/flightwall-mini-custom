@@ -1,2 +1,81 @@
 # flightwall-mini-custom
-Custom dashboards (Stock Chart, NFL Scoreboard) and USB-C flashing guide for the retail FlightWall Mini (ESP32-S3 / 128x64 HUB75).
+
+Custom Arduino dashboards (**Live Stock Chart**, **NFL Scoreboard**, and **Display Calibration Test**) plus a complete no-solder USB-C flashing guide for the retail **FlightWall Mini** (`ESP32-S3` + `128×64` HUB75 RGB LED matrix).
+
+> **Disclaimer:** This is an independent community project and is not affiliated with TheFlightWall. Flashing custom firmware may void your warranty—always back up your factory firmware first so you can restore it anytime.
+
+---
+
+## Included Sketches
+
+| Folder | Description | Data Source |
+| :--- | :--- | :--- |
+| [`display-test/`](./display-test/display-test.ino) | Zero-Wi-Fi RGB color bars & border test to verify pinout and timing calibration. | None (Offline) |
+| [`stock-ticker/`](./stock-ticker/stock-ticker.ino) | Full-width shaded intraday stock chart (`128×44` px) with live price, `$` and `%` change, and automatic retry on boot. | [Finnhub](https://finnhub.io) + Yahoo Finance |
+| [`nfl-scoreboard/`](./nfl-scoreboard/nfl-scoreboard.ino) | Live NFL scorebug with team-colored badges, away/home scores, quarter, clock, possession football icon, timeouts, and down & distance. | ESPN Public Scoreboard API |
+
+---
+
+## Hardware & Pinout Reference
+
+Newer retail **FlightWall Mini** units with detachable USB-C ports use an **ESP32-S3** wired to two chained `64×64` HUB75 panels (`128×64` pixels total) matching the **Huidu HD-WF2 (Port X1)** pinout:
+
+| HUB75 Signal | ESP32-S3 GPIO | HUB75 Signal | ESP32-S3 GPIO |
+| :--- | :--- | :--- | :--- |
+| **R1** | `GPIO 2` | **A** | `GPIO 39` |
+| **G1** | `GPIO 6` | **B** | `GPIO 38` |
+| **B1** | `GPIO 10` | **C** | `GPIO 37` |
+| **R2** | `GPIO 3` | **D** | `GPIO 36` |
+| **G2** | `GPIO 7` | **E** | `GPIO 21` |
+| **B2** | `GPIO 11` | **LAT** | `GPIO 33` |
+| **CLK** | `GPIO 34` | **OE** | `GPIO 35` |
+
+### Required Display Calibration
+To prevent left-border clipping and random pixel twinkling on the FlightWall Mini panel, include these three timing settings before `dma_display->begin()`:
+
+```cpp
+mxconfig.clkphase = false;
+mxconfig.i2sspeed = HUB75_I2S_CFG::HZ_8M;
+mxconfig.latch_blanking = 2;
+```
+
+---
+
+## Step-by-Step Setup Guide
+
+### 1. Verify Your USB-C Data Port
+1. Open **Device Manager** (Windows) under **Ports (COM & LPT)**, or run `ls /dev/cu.*` in Terminal (Mac).
+2. Connect a **verified USB data cable** (not a power-only charging cord) between your computer and the FlightWall Mini. *(Test both USB-C ports if your unit has two, as usually only one carries USB data.)*
+3. Confirm **`USB Serial Device (COMx)`** appears.
+
+### 2. Back Up Your Factory Firmware (Do Not Skip!)
+Install Python and `esptool`, check your flash size, and save a complete backup before uploading custom code:
+
+```bash
+pip install esptool
+esptool --port COM4 flash_id
+esptool --port COM4 --baud 921600 read_flash 0x0 0x800000 flightwall_backup.bin
+```
+*(Replace `COM4` with your port, and use `0x1000000` if `flash_id` reports a `16MB` chip. **Never share `flightwall_backup.bin` publicly**—it contains your saved Wi-Fi credentials and device keys.)*
+
+#### Restoring Stock Firmware Anytime
+Close Arduino IDE so the serial port is free, then run:
+```bash
+esptool --port COM4 --baud 921600 write_flash 0x0 flightwall_backup.bin
+```
+
+### 3. Configure Arduino IDE
+1. **Board Package:** Open **Tools → Board → Boards Manager**, search for **`esp32`** (by Espressif Systems), and install it.
+2. **Board Settings:**
+   * **Board:** `ESP32S3 Dev Module`
+   * **Port:** Your `COMx` port
+   * **USB CDC On Boot:** `Enabled` *(keeps USB-C serial active for future uploads without opening the case)*
+3. **Libraries** (**Sketch → Include Library → Manage Libraries**):
+   * `ESP32 HUB75 LED MATRIX PANEL DMA Display` (by mrcodetastic)
+   * `Adafruit GFX Library` (by Adafruit)
+   * `ArduinoJson` (by Benoit Blanchon, **v7+**)
+
+### 4. Customize & Upload
+1. Open any `.ino` file from this repo in Arduino IDE.
+2. Enter your **Wi-Fi SSID/password** (and free [Finnhub API key](https://finnhub.io) for `stock-ticker.ino`, or your favorite NFL team abbreviations for `nfl-scoreboard.ino`).
+3. Click **Upload**. Once flashed, unplug the data cable and power your FlightWall Mini from any standard **5V / 2A** wall adapter.
